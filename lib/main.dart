@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
+import 'signup.dart';
 
 void main() {
   runApp(const MyApp());
@@ -54,6 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
           MaterialPageRoute(builder: (_) => const DashboardScreen()),
         );
       }
+      
     } on LocalAuthException catch (e) {
       print(e);
       setState(() {
@@ -205,7 +207,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           const Text("Don’t have an account? "),
                           TextButton(
-                            onPressed: () {},
+                            onPressed: () {Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const SignupScreen()),
+      );},
                             child: const Text(
                               'Sign up',
                               style: TextStyle(color: Colors.blueAccent),
